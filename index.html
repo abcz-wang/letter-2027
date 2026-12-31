@@ -36,7 +36,10 @@ h1{font:normal min(22vw,11vh,102px)/1 love,cursive;margin:3vh 0 0;transform:rota
 #parcel img.loaded + #mail{opacity:0}
 .open #parcel img{visibility:hidden}
 .open #parcel img.loaded + #mail{opacity:1}
-#skip{position:fixed;left:14px;top:calc(16px + env(safe-area-inset-top));font-size:14px;letter-spacing:.08em;padding:12px 14px;background:#170e2d66;border-radius:30px}
+#read,#again{animation:fadeIn .55s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#hint,#finale{transition:opacity .32s}
+.returning #hint,.returning #finale{opacity:0;pointer-events:none}
 #hint{background:#110a20aa;padding:10px 14px;border-radius:32px;font-size:clamp(13px,3.65vw,16px)}
 #read{background:#170f2bcc}
 
@@ -91,18 +94,18 @@ small{color:#f2bfaa;letter-spacing:.18em}
 </svg></div>
 <p class="ask">愿意收下这份新年礼物吗？</p>
 <button class="pill" id="start">✧　轻触启封</button></section>
-<button id="skip" hidden>先读信</button><button id="finale" hidden>回到星空</button>
+<button id="finale" hidden>回到星空</button>
 <div id="hint" hidden>轻轻滑动，看看星空里的祝福</div>
 <button id="heart" aria-label="打开情书" hidden></button><button id="read" class="pill" hidden>♡　读一读我的信</button><button hidden id="again">重新启封</button>
 <section hidden id="letter"><article>
 <small>2027 · 01 · 01</small><h2>My Love</h2>
-雪涵，新年快乐！
+王雪涵我的宝宝，2027新年快乐！
 <p>想了好久，跨年的第一句话<br>究竟要对你说什么。<br>写了满天的祝福，还是最想说，<br>好喜欢你呀。</p>
-<p>等新年的第一场雪落下来，<br>我们牵着手，绕远一点回家吧。</p>
+<p>等新年的第一场雪落下来，<br>我们牵着手，<br>想和你一起经历这段浪漫的诗句。</p>
 <p style="color:#ffd3b1;letter-spacing:.14em">他朝若是同淋雪，<br>此时也算共白头。</p>
-<p>愿你尽兴地去做喜欢的事，<br>累了就来我这里，抱多久都可以。</p>
+<p>以后的日子，<br>想和你一日三餐，一年四季，<br>从青丝到白发，从心动到白头。</p>
 <small>一直喜欢你的我　♡</small><br>
 <button class="pill" id="close">去放烟花</button></article></section>
 <audio id="song" loop preload="none" src="stars.m4a"></audio>
 <button id="music" aria-label="播放音乐"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17" cy="15" rx="3" ry="2.4"/><path d="M3 3l18 18"/></svg></button>
-<script defer src="app.js?v=3"></script></html>
+<script defer src="app.js?v=4"></script></html>

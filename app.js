@@ -20,6 +20,7 @@ $('again').onclick=()=>{
  song.pause();song.currentTime=0;$('start').focus();
 };
 function letter(show){
+ if(show && (t0===null || (performance.now()-t0)/1000<readyAt || finaleStart!==null))return;
  if(show===!$('letter').hidden)return;
  $('letter').hidden=!show;finger=null;vx=vy=0;
  if(show){
@@ -30,11 +31,12 @@ function letter(show){
   launches=[];$('finale').hidden=false;$('finale').focus({preventScroll:true});
  }
 }
-$('read').onclick=$('skip').onclick=()=>letter(true);
+$('read').onclick=()=>letter(true);
 $('close').onclick=()=>letter(false);
 $('finale').onclick=()=>{
- finaleStart=null;launches=[];t0=performance.now()-readyAt*1000;
- $('read').hidden=false;$('read').focus({preventScroll:true});
+ if(finaleStart===null||returnStart!==null)return;
+ returnStart=performance.now();
+ document.body.classList.add('returning');
 };
 $('letter').onclick=e=>{if(e.target===$('letter'))letter(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('letter').hidden)letter(false)});
@@ -89,7 +91,7 @@ function writing(t){
  g.globalAlpha=fade;g.shadowColor='#fc6296';g.shadowBlur=13;g.fillStyle='#ed8caf';g.fillRect(-7,-87,14,67);g.fillStyle='#ffe7b4';g.beginPath();g.moveTo(-7,-20);g.lineTo(0,0);g.lineTo(7,-20);g.fill();g.fillStyle='#b52e69';g.fillRect(-1,-6,2,7);g.fillStyle='#fff';g.font='10px serif';g.fillText('♥',0,-34);g.fillRect(-7,-76,14,2)
  }g.restore()
 }
-function words(t){
+function words(t,opacity=1){
  let cols=Math.ceil(w/124)+2,rows=Math.ceil(h/60)+3,n=Math.min(cloud.length,cols*rows),q=cl((t-7.7)/1.6),pulse=cl((t-13)/2);
  g.textAlign='center';g.textBaseline='middle';
  for(let i=0;i<n;i++){
@@ -98,12 +100,12 @@ function words(t){
  let y=mod((Math.floor(i/cols)+.35*b)*60+dy*.8+cos(t*.33+a*6)*9,rows*60)-60;
  let [sx,sy]=point(i*2.4);x+=(sx-x)*(1-q)**2;y+=(sy-y)*(1-q)**2;
  let edge=cl((Math.hypot(x-w/2,y-h*.48)-u*.18)/(u*.25));
- g.globalAlpha=(.25+.73*z)*q*(1-pulse*(.99-.8*edge))*cl((h-y-20)/90)*cl(y/50);
+ g.globalAlpha=opacity*(.25+.73*z)*q*(1-pulse*(.99-.8*edge))*cl((h-y-20)/90)*cl(y/50);
  g.fillStyle=color;g.font=(12+z*7)+'px serif';g.fillText(s,x,y,116)
  }
 }
-function heart(t){
- let p=cl((t-13)/2.6),beat=1+.032*sin(t*3),tilt=sin(t*.6)*.17+sin(dx/200)*.32;
+function heart(t,formation=1){
+ let p=formation*cl((t-13)/2.6),beat=1+.032*sin(t*3),tilt=sin(t*.6)*.17+sin(dx/200)*.32;
  g.globalCompositeOperation='lighter';
  let glow=g.createRadialGradient(w/2,h*.48,0,w/2,h*.48,u*.48);
  glow.addColorStop(0,'#ec408222');glow.addColorStop(1,'#ff338800');
@@ -146,14 +148,19 @@ const spokes=array(156,i=>{
  const a=i*2.39996, speed=.25+Math.sqrt(rand())*.75;
  return [cos(a)*speed,sin(a)*speed,.9+rand()*1.52,rand()*tau];
 });
-let launches=[], finaleStart=null, lettering;
+let launches=[], finaleStart=null, returnStart=null, lettering;
+const returnDuration=1650;
+function ease(value){
+ const x=cl(value);
+ return x*x*(3-2*x);
+}
 function halo(x,y,r,color,alpha){
  if(r<1||alpha<=0)return;
  let gradient=g.createRadialGradient(x,y,0,x,y,r);
  gradient.addColorStop(0,color);gradient.addColorStop(1,color+'00');
  g.globalAlpha=cl(alpha);g.fillStyle=gradient;g.fillRect(x-r,y-r,r*2,r*2);
 }
-function burst(t,[at,fx,fy,r,color,second]){
+function burst(t,[at,fx,fy,r,color,second],opacity=1){
  const age=t-at;
  if(age<-.95||age>2.5)return;
  const x=fx*w,y=fy*h,R=r*u;
@@ -162,12 +169,12 @@ function burst(t,[at,fx,fy,r,color,second]){
   for(let j=0;j<36;j++){
    const f=1-j/36,s=cl(1+age/.95-j*.008);
    const px=x+(w*.5-x)*.32*(1-s)+sin(s*8)*7*(1-s),py=y+(h-y)*(1-s)**1.6;
-   if(!j){halo(px,py,20,color,.72);spark(px,py,6,1)}
-   g.fillStyle=j%2?color:second;g.globalAlpha=f;g.fillRect(px-1+sin(j*9)*j*.09,py,2*f,3);
+   if(!j){halo(px,py,20,color,.72*opacity);spark(px,py,6,opacity)}
+   g.fillStyle=j%2?color:second;g.globalAlpha=f*opacity;g.fillRect(px-1+sin(j*9)*j*.09,py,2*f,3);
   }
  }else{
-  halo(x,y,R*(.3+age*.6),color,.42*Math.exp(-age*2.55));
-  halo(x,y,32,second,.85*cl(1-age*3));
+  halo(x,y,R*(.3+age*.6),color,opacity*.42*Math.exp(-age*2.55));
+  halo(x,y,32,second,opacity*.85*cl(1-age*3));
   const reach=s=>R*(1-Math.exp(-s*2.42)),gravity=s=>u*.088*s*s;
   const A=reach(age),B=reach(Math.max(0,age-.08)),C=reach(Math.max(0,age-.21));
   const fall=gravity(age),prevFall=gravity(Math.max(0,age-.08)),trailFall=gravity(Math.max(0,age-.21));
@@ -175,7 +182,7 @@ function burst(t,[at,fx,fy,r,color,second]){
    const [a,b,life,phase]=spokes[i];if(age>=life)continue;
    const vx=a*cos(at)-b*sin(at),vy=a*sin(at)+b*cos(at);
    const px=x+vx*A,py=y+vy*A+fall;
-   const alpha=cl((life-age)*1.2)*(.77+.23*sin(phase+age*16));
+   const alpha=opacity*cl((life-age)*1.2)*(.77+.23*sin(phase+age*16));
    g.strokeStyle=i%3?color:second;
    g.globalAlpha=.3*alpha;g.lineWidth=1.3;g.beginPath();g.moveTo(x+vx*C,y+vy*C+trailFall);g.lineTo(px,py);g.stroke();
    g.globalAlpha=alpha;g.lineWidth=1;g.beginPath();g.moveTo(x+vx*B,y+vy*B+prevFall);g.lineTo(px,py);g.stroke();
@@ -251,7 +258,6 @@ function snowfall(t){
 function controls(t,final){
  const closed=$('letter').hidden, ready=t>=readyAt&&!final&&closed;
  $('intro').hidden=t>1.5;
- $('skip').hidden=!closed||final||t<2||t>=readyAt;
  $('finale').hidden=!closed||!final;
  for(let id of ['heart','read','again'])$(id).hidden=!ready;
  const message=final?'轻点夜空，放一朵烟花':t>26.6&&t<33.8?'轻轻滑动，看看星空里的祝福':'';
@@ -262,8 +268,15 @@ function frame(now){
  requestAnimationFrame(frame);let dt=Math.min(2,(now-last)/16.67);if(dt<.91)return;last=now;
  let t=t0===null?-1:(now-t0)/1000;
  if(!finger){dx+=vx*dt;dy+=vy*dt;vx*=.944**dt;vy*=.944**dt}
+ const returning=returnStart!==null;
+ const progress=returning?cl((now-returnStart)/returnDuration):0;
+ if(progress===1){
+  returnStart=null;finaleStart=null;launches=[];
+  document.body.classList.remove('returning');
+ }
  const final=finaleStart!==null;
  controls(t,final);
+ if(progress===1)$('read').focus({preventScroll:true});
  if(!$('letter').hidden)return;
  g.globalAlpha=1;g.clearRect(0,0,w,h);night(now/1000);
  const dim=final||t>=1;
@@ -274,8 +287,9 @@ function frame(now){
  if(final){
   const seconds=now/1000;
   launches=launches.filter(item=>seconds-item[0]<2.55);
-  for(const item of launches)burst(seconds,item);
-  return;
+  const opacity=1-ease(progress/.82);
+  if(opacity>0)for(const item of launches)burst(seconds,item,opacity);
+  if(!returning)return;
  }
  if(t<0)return;
  if(t<1.9)for(let [a,b,k] of particles.slice(0,165)){let r=t*u*b*.55;spark(w*.5+cos(a)*r,h*.51+sin(a)*r-u*t*.13,2+4*k,1-t/1.9)}
@@ -283,12 +297,13 @@ function frame(now){
  if(t>6.12&&t<13.25)gold(t);
  if(t>10.3&&t<18.5)snowfall(t);
  if(t>paperAt&&t<26)writing(.87+(t-paperAt)*(8.3-.87)/9);
- if(t>driftAt)words(7.7+(t-driftAt)*5.3/(heartAt-driftAt));
- if(t>heartAt)heart(13+(t-heartAt)*.75);
+ if(t>driftAt)words(7.7+(t-driftAt)*5.3/(heartAt-driftAt),returning?ease(progress/.78):1);
+ if(t>heartAt)heart(13+(t-heartAt)*.75,returning?ease((progress-.14)/.86):1);
 }
 requestAnimationFrame(frame);
 addEventListener('pointerdown',e=>{
  if(t0===null||!$('letter').hidden||!e.isPrimary||e.target.closest('button:not(#heart)'))return;
+ if(returnStart!==null)return;
  if(finaleStart!==null){launch(e.clientX,e.clientY);return}
  if(performance.now()-t0<driftAt*1000)return;
  finger={id:e.pointerId,x:e.clientX,y:e.clientY,d:0,heart:e.target===$('heart')};vx=vy=0
