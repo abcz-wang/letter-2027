@@ -1,7 +1,17 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>2027 · 写给你的第一封信</title>
+<title>雪涵，你有一封新年信</title>
+<meta name="description" content="想和你一起，等 2027 年的第一场雪。">
+<meta property="og:title" content="雪涵，你有一封新年信">
+<meta property="og:type" content="website">
+<meta property="og:description" content="想和你一起，等 2027 年的第一场雪。">
+<meta property="og:url" content="https://abcz-wang.github.io/letter-2027/">
+<meta property="og:image" content="https://abcz-wang.github.io/letter-2027/envelope.jpg">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="星空下用爱心火漆封好的新年信">
+<link rel="icon" type="image/jpeg" href="envelope.jpg">
 <style>
 @font-face{font-family:love;src:url(script.ttf)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#0b0922 url(sky.jpg) center/cover fixed;color:#ffe9da;font:16px "Songti SC","STSong","SimSun",serif;text-align:center;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -20,7 +30,17 @@ button{font:inherit;letter-spacing:.14em;color:inherit;border:none;background:no
 .year:after{transform:rotate(180deg)}
 h1{font:normal min(22vw,11vh,102px)/1 love,cursive;margin:3vh 0 0;transform:rotate(-5deg)}
 .to{letter-spacing:.23em;margin:.5vh 0 0;font-size:17px}
-#mail{width:min(84vw,50vh,440px);overflow:visible;margin:3vh 0 2vh;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 14px 23px #15041599)}
+#parcel{position:relative;flex-shrink:0;aspect-ratio:400/270;width:min(84vw,50vh,440px);overflow:visible;margin:3vh 0 2vh;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 14px 23px #15041599)}
+#parcel img{position:absolute;width:100%;top:50%;left:0;transform:translateY(-50%) rotate(6deg);-webkit-mask-image:radial-gradient(ellipse 50% 39%,black 80%,transparent);mask-image:radial-gradient(ellipse 50% 39%,black 80%,transparent);pointer-events:none}
+#mail{display:block;width:100%;overflow:visible}
+#parcel img.loaded + #mail{opacity:0}
+.open #parcel img{visibility:hidden}
+.open #parcel img.loaded + #mail{opacity:1}
+#skip{position:fixed;left:14px;top:calc(16px + env(safe-area-inset-top));font-size:14px;letter-spacing:.08em;padding:12px 14px;background:#170e2d66;border-radius:30px}
+#hint{background:#110a20aa;padding:10px 14px;border-radius:32px;font-size:clamp(13px,3.65vw,16px)}
+#read{background:#170f2bcc}
+
+#finale{position:fixed;top:calc(18px + env(safe-area-inset-top));left:16px;font-size:14px;padding:10px 12px;background:#150c25a6;border-radius:30px}
 @keyframes float{0%,100%{transform:translateY(4px) rotate(-5deg)}50%{transform:translateY(-6px) rotate(-2deg)}}
 #flap{transform-origin:50% 52px;transition:transform .65s}
 .open #flap{transform:scaleY(-1)}
@@ -32,21 +52,23 @@ h1{font:normal min(22vw,11vh,102px)/1 love,cursive;margin:3vh 0 0;transform:rota
 .pill:active{background:#fff2}
 #hint,#read,#again{position:fixed;bottom:max(8%,calc(18px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 8px #0b0922}
 #hint{letter-spacing:.16em;pointer-events:none}
-#again{bottom:max(2%,env(safe-area-inset-bottom));padding:10px;font-size:14px}
+#again{bottom:max(1%,env(safe-area-inset-bottom));padding:10px;font-size:14px}
 #heart{position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(62vw,42vh);height:min(60vw,40vh);touch-action:none}
 #letter{background:#090519ae;backdrop-filter:blur(7px);padding:12px;animation:appear .7s}
 @keyframes appear{from{opacity:0;transform:translateY(16px)}}
-article{max-height:84%;overflow:auto;touch-action:pan-y;width:min(94%,410px);padding:32px 17px 24px;background:linear-gradient(145deg,#41263df5,#170f29fa);border:1px solid #ffddbb78;border-radius:18px;outline:1px solid #ffc69540;outline-offset:-8px;box-shadow:0 0 70px #ffaae319}
+article{max-height:86%;overflow:auto;touch-action:pan-y;width:min(94%,410px);padding:32px 17px 24px;background:linear-gradient(145deg,#41263df5,#170f29fa);border:1px solid #ffddbb78;border-radius:18px;outline:1px solid #ffc69540;outline-offset:-8px;box-shadow:0 0 70px #ffaae319}
 h2{font:38px love;margin:0 0 12px}article p{font-size:clamp(15px,4.2vw,17px);line-height:2;letter-spacing:.05em;margin:14px 0}
 small{color:#f2bfaa;letter-spacing:.18em}
 #close{margin-top:12px;font-size:14px;padding:10px 18px}
 [hidden]{display:none!important}
-@media(max-height:540px){#mail{width:41vh;margin:1vh}h1{margin:1vh}.pill{padding:9px 22px}.ask{margin-bottom:2vh}#read{bottom:15%}}
+@media(max-height:540px){#parcel{position:relative;flex-shrink:0;aspect-ratio:400/270;width:41vh;margin:1vh}h1{margin:1vh}.pill{padding:9px 22px}.ask{margin-bottom:2vh}#read{bottom:15%}}
 </style>
 <div id="sky"></div><canvas id="art"></canvas>
 <section id="intro">
 <div class="year">2027</div><h1>For You</h1>
 <p class="to">致　王雪涵</p>
+<div id="parcel">
+<img src="envelope.jpg" alt="一封火漆封好的新年信" width="640" style="height:auto" onload="this.classList.add('loaded')">
 <svg id="mail" viewBox="0 0 400 270" aria-hidden="true">
 <defs>
 <linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#fff7dc"/><stop offset="1" stop-color="#edb990"/></linearGradient>
@@ -66,9 +88,10 @@ small{color:#f2bfaa;letter-spacing:.18em}
 <circle r="20" fill="url(#wax)" stroke="#ffad80" stroke-width="1.5"/><circle r="17" fill="none" stroke="#902b2b"/>
 <path d="M0 10C-22 -6 -5 -15 0 -6C5 -15 22 -6 0 10" fill="#ffdfab"/></g>
 <g fill="#fff5ca" style="filter:drop-shadow(0 0 5px #ffbf67)"><path id="star" d="M0 -14Q1 -1 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -1 0 -14" transform="translate(350 64)"/><path d="M41 204l2 9 8 2-8 2-2 9-2-9-8-2 8-2Z"/></g>
-</svg>
+</svg></div>
 <p class="ask">愿意收下这份新年礼物吗？</p>
 <button class="pill" id="start">✧　轻触启封</button></section>
+<button id="skip" hidden>先读信</button><button id="finale" hidden>回到星空</button>
 <div id="hint" hidden>轻轻滑动，看看星空里的祝福</div>
 <button id="heart" aria-label="打开情书" hidden></button><button id="read" class="pill" hidden>♡　读一读我的信</button><button hidden id="again">重新启封</button>
 <section hidden id="letter"><article>
@@ -79,7 +102,7 @@ small{color:#f2bfaa;letter-spacing:.18em}
 <p style="color:#ffd3b1;letter-spacing:.14em">他朝若是同淋雪，<br>此时也算共白头。</p>
 <p>愿你尽兴地去做喜欢的事，<br>累了就来我这里，抱多久都可以。</p>
 <small>一直喜欢你的我　♡</small><br>
-<button class="pill" id="close">回到星空</button></article></section>
+<button class="pill" id="close">去放烟花</button></article></section>
 <audio id="song" loop preload="none" src="stars.m4a"></audio>
 <button id="music" aria-label="播放音乐"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17" cy="15" rx="3" ry="2.4"/><path d="M3 3l18 18"/></svg></button>
-<script src="app.js?v=2"></script></html>
+<script defer src="app.js?v=3"></script></html>
