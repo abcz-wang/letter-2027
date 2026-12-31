@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 · 写给你的第一封信</title>
+<style>
+@font-face{font-family:love;src:url(script.ttf)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0b0922 url(sky.jpg) center/cover fixed;color:#ffe9da;font:16px "Songti SC","STSong","SimSun",serif;text-align:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+canvas,section,#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#sky{background:url(sky.jpg) center/cover;transition:filter 1s}
+canvas{pointer-events:none}
+section{display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .7s}
+button{font:inherit;letter-spacing:.14em;color:inherit;border:none;background:none;cursor:pointer;padding:0}
+#music{position:fixed;right:20px;top:calc(18px + env(safe-area-inset-top));width:40px;height:40px;display:grid;place-items:center;border:1px solid #ffedda66;border-radius:50%;background:#160e2d55;z-index:5}
+#music.playing svg{animation:spin 7s linear infinite}
+.playing path:last-child{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#intro{cursor:pointer;text-shadow:0 0 16px #ffbc9f77}
+.year{font:13px Georgia;letter-spacing:.4em;color:#efc39f;display:flex;align-items:center;gap:14px}
+.year:before,.year:after{content:'';height:1px;width:52px;background:linear-gradient(90deg,transparent,#f7caa3)}
+.year:after{transform:rotate(180deg)}
+h1{font:normal min(22vw,11vh,102px)/1 love,cursive;margin:3vh 0 0;transform:rotate(-5deg)}
+.to{letter-spacing:.23em;margin:.5vh 0 0;font-size:17px}
+#mail{width:min(84vw,50vh,440px);overflow:visible;margin:3vh 0 2vh;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 14px 23px #15041599)}
+@keyframes float{0%,100%{transform:translateY(4px) rotate(-5deg)}50%{transform:translateY(-6px) rotate(-2deg)}}
+#flap{transform-origin:50% 52px;transition:transform .65s}
+.open #flap{transform:scaleY(-1)}
+.open #seal{opacity:0}
+.open #mail{filter:drop-shadow(0 0 38px #ffdfaf)}
+#intro.open{opacity:0;transition-delay:.5s;pointer-events:none}
+.ask{letter-spacing:.13em;font-size:clamp(14px,3.8vw,18px);margin:0 0 3vh}
+.pill{padding:14px 30px;border:1px solid #ffd4b992;border-radius:50px;background:linear-gradient(110deg,#ffc18b22,#fff1cc09);box-shadow:0 0 22px #ffb09719,inset 0 0 12px #ffc49412}
+.pill:active{background:#fff2}
+#hint,#read,#again{position:fixed;bottom:max(8%,calc(18px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 8px #0b0922}
+#hint{letter-spacing:.16em;pointer-events:none}
+#again{bottom:max(2%,env(safe-area-inset-bottom));padding:10px;font-size:14px}
+#heart{position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(62vw,42vh);height:min(60vw,40vh);touch-action:none}
+#letter{background:#090519ae;backdrop-filter:blur(7px);padding:12px;animation:appear .7s}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}}
+article{max-height:84%;overflow:auto;touch-action:pan-y;width:min(94%,410px);padding:32px 17px 24px;background:linear-gradient(145deg,#41263df5,#170f29fa);border:1px solid #ffddbb78;border-radius:18px;outline:1px solid #ffc69540;outline-offset:-8px;box-shadow:0 0 70px #ffaae319}
+h2{font:38px love;margin:0 0 12px}article p{font-size:clamp(15px,4.2vw,17px);line-height:2;letter-spacing:.05em;margin:14px 0}
+small{color:#f2bfaa;letter-spacing:.18em}
+#close{margin-top:12px;font-size:14px;padding:10px 18px}
+[hidden]{display:none!important}
+@media(max-height:540px){#mail{width:41vh;margin:1vh}h1{margin:1vh}.pill{padding:9px 22px}.ask{margin-bottom:2vh}#read{bottom:15%}}
+</style>
+<div id="sky"></div><canvas id="art"></canvas>
+<section id="intro">
+<div class="year">2027</div><h1>For You</h1>
+<p class="to">致　<span class="name">亲爱的你</span></p>
+<svg id="mail" viewBox="0 0 400 270" aria-hidden="true">
+<defs>
+<linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#fff7dc"/><stop offset="1" stop-color="#edb990"/></linearGradient>
+<linearGradient id="fold" x2=".5" y2="1"><stop stop-color="#cc9176"/><stop offset=".5" stop-color="#ffe6c0"/><stop offset="1" stop-color="#fff5dc"/></linearGradient>
+<radialGradient id="wax" cx=".37" cy=".28" r=".8"><stop stop-color="#ff9980"/><stop offset=".45" stop-color="#c94644"/><stop offset=".8" stop-color="#8f242a"/><stop offset="1" stop-color="#e86654"/></radialGradient>
+<filter id="shadow" x="-40%" y="-50%" width="180%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#762421" flood-opacity=".52"/></filter>
+<linearGradient id="ring"><stop stop-color="#ffc990"/><stop offset=".5" stop-color="#ffefbd" stop-opacity=".15"/><stop offset="1" stop-color="#ffce9a"/></linearGradient>
+</defs>
+<ellipse cx="200" cy="139" rx="193" ry="59" transform="rotate(-13 200 139)" fill="none" stroke="url(#ring)" stroke-width=".9"/>
+<rect x="72" y="52" width="256" height="173" rx="7" fill="url(#paper)"/>
+<path d="M73 55L201 166 327 55V220H73Z" fill="#9a564349"/>
+<path d="M73 220L193 124Q200 118 207 124L327 220Q327 225 322 225H78Q73 225 73 220" fill="url(#fold)" stroke="#fff2d4"/>
+<g id="flap"><path d="M72 58Q72 52 79 52H321Q328 52 328 58L209 154Q200 161 191 154Z" fill="url(#paper)" filter="url(#shadow)"/>
+<path d="M78 56H322L200 151Z" fill="none" stroke="#fff4cf" stroke-width="2"/></g>
+<g id="seal" transform="translate(200 147)" filter="url(#shadow)">
+<path d="M-26 0Q-27 -12 -17 -18Q-8 -29 5 -25Q18 -25 22 -13Q30 -4 24 8Q21 22 9 23Q0 30 -13 22Q-26 17 -26 0" fill="url(#wax)" stroke="#a53b2b"/>
+<circle r="20" fill="url(#wax)" stroke="#ffad80" stroke-width="1.5"/><circle r="17" fill="none" stroke="#902b2b"/>
+<path d="M0 10C-22 -6 -5 -15 0 -6C5 -15 22 -6 0 10" fill="#ffdfab"/></g>
+<g fill="#fff5ca" style="filter:drop-shadow(0 0 5px #ffbf67)"><path id="star" d="M0 -14Q1 -1 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -1 0 -14" transform="translate(350 64)"/><path d="M41 204l2 9 8 2-8 2-2 9-2-9-8-2 8-2Z"/></g>
+</svg>
+<p class="ask">愿意收下这份新年礼物吗？</p>
+<button class="pill" id="start">✧　轻触启封</button></section>
+<div id="hint" hidden>轻轻滑动，看看星空里的祝福</div>
+<button id="heart" aria-label="打开情书" hidden></button><button id="read" class="pill" hidden>♡　读一读我的信</button><button hidden id="again">重新启封</button>
+<section hidden id="letter"><article>
+<small>2027 · 01 · 01</small><h2>My Love</h2>
+<span class="name"></span>，新年快乐！
+<p>想了好久，跨年的第一句话<br>究竟要对你说什么。<br>写了满天的祝福，还是最想说，<br>好喜欢你呀。</p>
+<p>新的一年，想和你一起<br>在冬天的路口分一个热乎乎的烤红薯，<br>在夏天的傍晚，牵着手绕远路回家。</p>
+<p>愿你尽兴地去做喜欢的事，<br>累了就来我这里，抱多久都可以。</p>
+<small>一直喜欢你的我　♡</small><br>
+<button class="pill" id="close">回到星空</button></article></section>
+<audio id="song" loop preload="none" src="stars.m4a"></audio>
+<button id="music" aria-label="播放音乐"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17" cy="15" rx="3" ry="2.4"/><path d="M3 3l18 18"/></svg></button>
+<script src="app.js"></script></html>
