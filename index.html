@@ -1,17 +1,23 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" prefix="og: https://ogp.me/ns#">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>雪涵，你有一封新年信</title>
 <meta name="description" content="想和你一起，等 2027 年的第一场雪。">
+<link rel="canonical" href="https://abcz-wang.github.io/letter-2027/">
+<link rel="image_src" href="https://abcz-wang.github.io/letter-2027/envelope.jpg">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="雪涵，你有一封新年信">
 <meta property="og:type" content="website">
 <meta property="og:description" content="想和你一起，等 2027 年的第一场雪。">
 <meta property="og:url" content="https://abcz-wang.github.io/letter-2027/">
 <meta property="og:image" content="https://abcz-wang.github.io/letter-2027/envelope.jpg">
+<meta property="og:image:secure_url" content="https://abcz-wang.github.io/letter-2027/envelope.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="640">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="星空下用爱心火漆封好的新年信">
-<link rel="icon" type="image/jpeg" href="envelope.jpg">
+<link rel="icon" type="image/jpeg" href="https://abcz-wang.github.io/letter-2027/envelope.jpg">
 <style>
 @font-face{font-family:love;src:url(script.ttf)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#0b0922 url(sky.jpg) center/cover fixed;color:#ffe9da;font:16px "Songti SC","STSong","SimSun",serif;text-align:center;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -67,6 +73,8 @@ small{color:#f2bfaa;letter-spacing:.18em}
 @media(max-height:740px){article{padding:19px 12px 17px}article p{font-size:15px}h2{font-size:32px;margin-bottom:6px}#close{margin-top:7px}}
 @media(max-height:540px){#parcel{position:relative;flex-shrink:0;aspect-ratio:400/270;width:41vh;margin:1vh}h1{margin:1vh}.pill{padding:9px 22px}.ask{margin-bottom:2vh}#read{bottom:15%}}
 </style>
+</head>
+<body>
 <div id="sky"></div><canvas id="art"></canvas>
 <section id="intro">
 <div class="year">2027</div><h1>For You</h1>
@@ -109,4 +117,5 @@ small{color:#f2bfaa;letter-spacing:.18em}
 <button class="pill" id="close">去放烟花</button></article></section>
 <audio id="song" loop preload="none" src="stars.m4a"></audio>
 <button id="music" aria-label="播放音乐"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17" cy="15" rx="3" ry="2.4"/><path d="M3 3l18 18"/></svg></button>
-<script defer src="app.js?v=5"></script></html>
+<script defer src="app.js?v=5"></script>
+</body></html>
