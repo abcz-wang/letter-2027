@@ -1,5 +1,4 @@
 const $=id=>document.getElementById(id), c=$('art'),g=c.getContext('2d'),song=$('song');
-document.querySelectorAll('.name')[1].textContent=document.querySelector('.name').textContent;
 let w,h,u,dpr,t0=null,dx=0,dy=0,vx=0,vy=0,finger=null,muted=false,last=0;
 function resize(){
  w=innerWidth;h=innerHeight;u=Math.min(w,h*.88);dpr=Math.min(2,devicePixelRatio||1);
