@@ -60,10 +60,11 @@ h1{font:normal min(22vw,11vh,102px)/1 love,cursive;margin:3vh 0 0;transform:rota
 #letter{background:#090519ae;backdrop-filter:blur(7px);padding:12px;animation:appear .7s}
 @keyframes appear{from{opacity:0;transform:translateY(16px)}}
 article{max-height:86%;overflow:auto;touch-action:pan-y;width:min(94%,410px);padding:32px 17px 24px;background:linear-gradient(145deg,#41263df5,#170f29fa);border:1px solid #ffddbb78;border-radius:18px;outline:1px solid #ffc69540;outline-offset:-8px;box-shadow:0 0 70px #ffaae319}
-h2{font:38px love;margin:0 0 12px}article p{font-size:clamp(15px,4.2vw,17px);line-height:2;letter-spacing:.05em;margin:14px 0}
+h2{font:38px love;margin:0 0 12px}article p{font-size:clamp(15px,4.2vw,17px);line-height:clamp(1.55em,calc(5vh - 11px),2em);letter-spacing:.05em;margin:clamp(8px,calc(4vh - 21px),14px) 0}
 small{color:#f2bfaa;letter-spacing:.18em}
 #close{margin-top:12px;font-size:14px;padding:10px 18px}
 [hidden]{display:none!important}
+@media(max-height:740px){article{padding:19px 12px 17px}article p{font-size:15px}h2{font-size:32px;margin-bottom:6px}#close{margin-top:7px}}
 @media(max-height:540px){#parcel{position:relative;flex-shrink:0;aspect-ratio:400/270;width:41vh;margin:1vh}h1{margin:1vh}.pill{padding:9px 22px}.ask{margin-bottom:2vh}#read{bottom:15%}}
 </style>
 <div id="sky"></div><canvas id="art"></canvas>
